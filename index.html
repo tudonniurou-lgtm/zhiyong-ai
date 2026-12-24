@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="智用 AI：发现 AI 工具，学习实用教程，了解真实体验与应用方案。">
+<meta name="theme-color" content="#101a33">
+<title>智用 AI｜发现 AI · 学会 AI · 用好 AI</title>
+<style>
+:root{--navy:#101a33;--blue:#4263eb;--cyan:#21b6c7;--ink:#182238;--muted:#667085;--bg:#f5f7fb;--line:#e8ecf3;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{background:rgba(16,26,51,.97);color:white;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff20}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:21px;font-weight:800;letter-spacing:.3px}.brand span{color:#62d5df}.navlinks{display:flex;gap:22px;font-size:14px;color:#dce4f7}
+.hero{background:radial-gradient(ellipse at 85% 15%,#3556a8 0,transparent 38%),linear-gradient(125deg,#101a33,#172b50);color:white;padding:72px 0 66px}
+.eyebrow{color:#8ee6e9;font-size:13px;font-weight:700;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.16;margin:18px 0;max-width:700px}.hero p{color:#d5def0;max-width:640px;font-size:17px;margin:0 0 28px}
+.search{display:flex;max-width:620px;background:white;border-radius:13px;padding:6px;gap:6px}.search input{border:0;outline:0;flex:1;min-width:0;padding:12px;font-size:15px}.search button,.primary{border:0;background:var(--blue);color:white;border-radius:9px;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.tag{font-size:12px;color:#e0e9ff;border:1px solid #ffffff35;padding:5px 10px;border-radius:99px}
+main{padding:42px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h2{font-size:24px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 18px #172b5008}.cardtop{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:#edf2ff;color:#3154d8;font-weight:800;font-size:18px}.card h3{font-size:17px;margin:0}.category{font-size:12px;color:var(--blue);font-weight:700}.card p{color:var(--muted);font-size:14px;min-height:46px;margin:13px 0}.cardfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+.notice{background:#fff8e8;border:1px solid #f5e2b7;color:#765719;padding:12px 14px;border-radius:12px;font-size:13px;margin:20px 0 38px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.feature b{display:block;margin-bottom:6px}.feature p{font-size:13px;color:var(--muted);margin:0}
+footer{background:var(--navy);color:#c7d1e5;padding:28px 0;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.empty{display:none;color:var(--muted);padding:18px;background:white;border-radius:12px}
+@media(max-width:760px){.navlinks{gap:12px;font-size:12px}.hero{padding:54px 0}.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.card p{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">智用 <span>AI</span></a><nav class="navlinks"><a href="#tools">AI 工具</a><a href="#guides">使用教程</a><a href="#about">关于我们</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">AI TOOL DISCOVERY & PRACTICAL GUIDE</div><h1>发现 AI，学会 AI，<br>把工具真正用起来。</h1><p>聚合值得了解的 AI 工具与实用方法，帮助你更高效地学习、创作和工作。</p>
+<div class="search"><input id="searchInput" type="search" placeholder="搜索工具名称或用途，例如：AI 写作"><button id="searchBtn" type="button">搜索工具</button></div>
+<div class="tags"><span class="tag">AI 对话</span><span class="tag">AI 写作</span><span class="tag">AI 绘画</span><span class="tag">AI 视频</span><span class="tag">办公效率</span></div></div></section>
+<main class="wrap">
+<div class="section-head" id="tools"><div><h2>精选 AI 工具</h2><p>从常见应用场景出发，快速了解不同类型的 AI 产品。</p></div></div>
+<div class="grid" id="toolGrid">
+<article class="card" data-search="chatgpt 对话 助手 写作 分析"><div class="cardtop"><div class="logo">GPT</div><div><h3>ChatGPT</h3><div class="category">AI 对话 · 通用助手</div></div></div><p>用于问答、写作辅助、信息整理、学习和多种日常任务。</p><div class="cardfoot"><span>海外工具 · 可用性需自行核实</span><span>了解工具 ↗</span></div></article>
+<article class="card" data-search="豆包 对话 中文 写作 助手"><div class="cardtop"><div class="logo">豆</div><div><h3>豆包</h3><div class="category">AI 对话 · 中文助手</div></div></div><p>面向日常问答、内容创作与学习场景的 AI 助手。</p><div class="cardfoot"><span>产品信息待核实</span><span>了解工具 ↗</span></div></article>
+<article class="card" data-search="通义千问 阿里 对话 办公"><div class="cardtop"><div class="logo">通</div><div><h3>通义</h3><div class="category">AI 对话 · 效率工具</div></div></div><p>可用于知识问答、文本处理及多种办公辅助场景。</p><div class="cardfoot"><span>产品信息待核实</span><span>了解工具 ↗</span></div></article>
+</div><div class="empty" id="empty">没有找到匹配的工具，试试其他关键词。</div>
+<div class="notice">说明：当前为网站初始展示版。页面中的工具条目仅用于演示分类与布局，不代表本站已完成实测、获得官方授权或建立推广合作。正式发布前将逐项核实产品信息、访问条件、隐私政策与推广资格。</div>
+<section id="guides"><div class="section-head"><div><h2>实用教程</h2><p>从入门开始，逐步掌握 AI 工具的使用方法。</p></div></div><div class="features"><div class="feature"><b>新手入门</b><p>了解常见 AI 工具的基本概念、注册方式与使用边界。</p></div><div class="feature"><b>提示词技巧</b><p>学习如何清楚表达需求，让 AI 更准确地理解任务。</p></div><div class="feature"><b>场景应用</b><p>探索 AI 在学习、办公、创作等场景中的实际用法。</p></div></div></section>
+<section id="about" style="margin-top:40px"><div class="section-head"><div><h2>关于智用 AI</h2><p>专注 AI 工具发现、实用教程、体验测评与应用方案。</p></div></div><div class="card"><p style="margin:0;min-height:0">我们希望用清晰、谨慎、可验证的内容，帮助用户了解 AI 工具。涉及商业推广的内容将在正式运营时明确标识；不以未经核实的排名、体验或合作关系误导用户。</p></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 智用 AI</span><span>发现 AI · 学会 AI · 用好 AI</span></div></footer>
+<script>
+(function(){var input=document.getElementById('searchInput'),cards=[].slice.call(document.querySelectorAll('.card[data-search]')),empty=document.getElementById('empty');function search(){var q=input.value.trim().toLowerCase(),shown=0;cards.forEach(function(card){var hit=!q||card.getAttribute('data-search').toLowerCase().indexOf(q)>-1||card.innerText.toLowerCase().indexOf(q)>-1;card.style.display=hit?'':'none';if(hit)shown++});empty.style.display=shown?'none':'block'}document.getElementById('searchBtn').addEventListener('click',search);input.addEventListener('keydown',function(e){if(e.key==='Enter')search()})})();
+</script>
+</body></html>
