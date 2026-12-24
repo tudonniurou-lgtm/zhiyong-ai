@@ -11,24 +11,23 @@
 <title>智用 AI｜AI 工具分类、使用说明与实用教程</title>
 <style>
 :root{--navy:#101a33;--blue:#4263eb;--cyan:#29bdc8;--ink:#182238;--muted:#68758b;--bg:#f5f7fb;--line:#e6eaf1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}button,input{font:inherit}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{touch-action:manipulation;margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 20px}
 header{background:#101a33;color:white;position:sticky;top:0;z-index:10}.nav{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:850}.brand span{color:#72dfdf}.navlinks{display:flex;gap:22px;font-size:14px;color:#dce5f5}.navlinks a:hover{color:#72dfdf}
 .hero{background:radial-gradient(ellipse at 85% 10%,#3557a8,transparent 38%),linear-gradient(125deg,#101a33,#1a3158);color:white;padding:65px 0 56px}.eyebrow{font-size:12px;letter-spacing:2px;color:#8ee5e3;font-weight:800}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.2;margin:16px 0}.hero p{max-width:690px;color:#d5deef;margin:0 0 25px}.search{display:flex;gap:7px;background:white;padding:6px;border-radius:12px;max-width:680px}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;color:#182238}.search button,.primary{border:0;background:var(--blue);color:white;padding:11px 17px;border-radius:9px;font-weight:700}
 main{padding:38px 0 65px}.intro{font-size:14px;color:var(--muted);margin-bottom:20px}.catbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 25px}.filter{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 14px;color:#59657b;font-size:13px}.filter.active{background:#eaf0ff;border-color:#cbd7ff;color:#294ac7;font-weight:750}
-.section{margin:32px 0 42px;scroll-margin-top:85px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.sectionhead h2{font-size:23px;margin:0}.sectionhead p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.section{margin:32px 0 42px;scroll-margin-top:86px}#directory,#how,#about{scroll-margin-top:86px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.sectionhead h2{font-size:23px;margin:0}.sectionhead p{font-size:13px;color:var(--muted);margin:4px 0 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:220px;box-shadow:0 4px 16px #172b5008}.top{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#edf2ff;color:#3154d8;display:grid;place-items:center;font-weight:850}.card h3{margin:0;font-size:17px}.cat{font-size:12px;color:#3458d8;font-weight:700}.card p{font-size:13px;color:var(--muted);margin:13px 0;flex:1}.meta{border-top:1px solid var(--line);padding-top:11px;display:flex;justify-content:space-between;align-items:center;gap:8px}.status{font-size:11px;color:#82621d;background:#fff5dd;padding:4px 7px;border-radius:99px}.detail{border:0;background:#edf2ff;color:#2e4fc9;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:750}
 .note{background:#fff8e8;border:1px solid #f2e1b7;border-radius:12px;padding:13px 15px;color:#74591d;font-size:12px;margin-top:18px}
 footer{background:var(--navy);color:#cbd5e8;padding:26px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .modal{display:none;position:fixed;inset:0;background:#091226b8;z-index:30;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:white;border-radius:18px;width:min(620px,100%);max-height:88vh;overflow:auto;padding:22px}.dialogtop{display:flex;justify-content:space-between;align-items:center}.close{border:0;border-radius:50%;width:36px;height:36px;font-size:21px;background:#eff2f7}.dialog h2{margin:12px 0 0;font-size:24px}.dialog .sub{font-size:13px;color:#3154d8;font-weight:700}.dialog p{font-size:14px;color:#59667d}.dialog h3{font-size:15px;margin:18px 0 6px}.dialog ol,.dialog ul{padding-left:22px;color:#4f5d74;font-size:14px}.dialog li{margin:5px 0}.tip{padding:12px;background:#f1f5ff;border-radius:10px;color:#405477;font-size:13px;margin-top:14px}.card{cursor:pointer}.card:focus-visible{outline:3px solid #8299ff;outline-offset:3px}.official-entry{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;background:#f5f7ff;border-radius:10px}.official-entry a{color:#3154d8;font-weight:750;text-decoration:underline}.official-entry span{font-size:12px;color:#68758b}.detail-page-link{font-size:12px;color:#3154d8;font-weight:750;text-decoration:underline}
 .empty{display:none;text-align:center;background:white;padding:22px;border-radius:12px;color:var(--muted)}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:12px}}
-@media(max-width:560px){.wrap{padding:0 15px}.nav{height:60px}.navlinks{font-size:12px;gap:9px}.hero{padding:48px 0}.hero h1{font-size:36px}.grid{grid-template-columns:1fr}.card{min-height:0}.sectionhead{display:block}.sectionhead p{margin-top:5px}}
+@media(max-width:560px){.wrap{padding:0 15px}.nav{height:60px}.navlinks{font-size:12px;gap:9px}.search input{font-size:16px}.hero{padding:48px 0}.hero h1{font-size:36px}.grid{grid-template-columns:1fr}.card{min-height:0}.sectionhead{display:block}.sectionhead p{margin-top:5px}}
 .logo img{width:28px;height:28px;object-fit:contain;border-radius:6px}.logo:has(img){background:#fff;border:1px solid #edf0f5}
 
 /* 智用 AI 交互与自适应布局升级 */
 :root{--card-ratio:auto}
-button,.card,a{-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}
+button,.card,a,input,select{-webkit-tap-highlight-color:transparent}button,a,input,select{touch-action:manipulation}button{ -webkit-user-select:none;user-select:none }
 .catbar{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 1px 8px;flex-wrap:wrap}
 .directory-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-8px 0 22px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px #172b5008}
 .tool-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tool-label{font-size:12px;color:var(--muted);font-weight:700}
@@ -119,7 +118,7 @@ footer{margin-top:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#">智用 <span>AI</span></a><nav class="navlinks"><a href="#directory">工具分类</a><a href="#how">使用指南</a><a href="#about">关于我们</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./" aria-label="智用 AI 首页">智用 <span>AI</span></a><nav class="navlinks" aria-label="首页导航"><a href="#directory">工具分类</a><a href="#how">使用指南</a><a href="#about">关于我们</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">DISCOVER · LEARN · APPLY</div><h1>找到合适的 AI 工具，<br>从看懂到会用。</h1><p>每个工具条目都提供功能说明、适用场景、入门步骤和使用注意事项。支持安卓手机、苹果手机与电脑浏览器访问；按类别浏览，点击卡片即可查看详情。</p><div class="hero-stats"><span class="hero-stat"><strong id="toolTotal">48</strong> 款工具持续整理</span><span class="hero-stat">安卓 · iPhone · 电脑</span><span class="hero-stat">教程与官方入口</span></div><div class="search"><input id="q" type="search" placeholder="搜索工具、功能或使用场景" aria-label="搜索 AI 工具"><button id="searchBtn" type="button">搜索</button><button class="clear-search" id="clearSearch" type="button" aria-label="清空搜索">清空</button></div></div></section>
 <main class="wrap">
 <section id="directory"><div class="sectionhead"><div><h2>AI 工具分类目录</h2><p>按使用场景查找工具，查看入门方法与注意事项。</p></div><span class="directory-count" id="resultCount" aria-live="polite">正在整理目录…</span></div>
@@ -197,6 +196,20 @@ footer{margin-top:12px}
 <div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><span class="cat">工具详情与使用说明</span><button class="close" id="close">×</button></div><h2 id="dtitle"></h2><div class="sub" id="dcat"></div><p id="dintro"></p><p><a id="dfullpage" class="detail-page-link" href="#">阅读完整独立详情页 ↗</a></p><p class="official-entry"><a id="dofficial" href="#" target="_blank" rel="noopener noreferrer">访问官方产品入口 ↗</a><span>请以官方页面显示的地区、账号及服务规则为准。</span></p><h3>主要用途</h3><ul id="duses"></ul><h3>入门使用步骤</h3><ol id="dsteps"></ol><h3>使用注意事项</h3><ul id="dcautions"></ul><div class="tip" id="dtip"></div></div></div>
 <script>
 (function(){
+
+/* 移动端导航：明确处理锚点跳转，兼容粘性导航栏与触控 */
+document.querySelectorAll('.navlinks a[href^="#"]').forEach(link=>{
+ link.addEventListener('click',e=>{
+  const target=document.getElementById(link.getAttribute('href').slice(1));
+  if(!target)return;
+  e.preventDefault();
+  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  if(history.replaceState)history.replaceState(null,'',link.getAttribute('href'));
+  document.querySelectorAll('.navlinks a').forEach(a=>a.removeAttribute('aria-current'));
+  link.setAttribute('aria-current','location');
+ });
+});
+
 const details={
 chatgpt:{title:"ChatGPT",cat:"AI 对话 · 通用助手",intro:"通过自然语言对话协助处理信息、解释概念、构思内容和完成多步骤任务。",uses:["解释知识点、回答问题并提供思路","整理长文本、提炼重点或比较不同方案","辅助写作、翻译、头脑风暴和计划制定"],steps:["先说明你要完成的目标，例如“帮我为一款咖啡店设计开业宣传文案”。","补充必要背景、受众、语气、长度和限制条件。","要求按指定格式输出；不满意时指出具体要修改的部分。","对数据、事实、引用和重要建议进行独立核验。"],cautions:["模型可能生成错误或过时信息，重要内容要核对可靠来源。","不要输入密码、身份证号、商业机密等不必要的敏感信息。","具体功能、免费额度、地区访问和数据设置以官方最新说明为准。"],tip:"提问模板：我的目标是【目标】；背景是【背景】；请按【格式】输出；需要遵守【限制】。"},
 doubao:{title:"豆包",cat:"AI 对话 · 中文助手",intro:"面向日常交流与内容辅助的中文 AI 助手，可用于问答、构思和学习等任务。",uses:["日常知识问答与概念解释","中文文案构思、改写和表达润色","把复杂任务拆解成容易执行的小步骤"],steps:["打开官方产品入口并查看当前可用的登录方式。","输入一个具体问题，避免只写“帮帮我”这类模糊要求。","补充受众、场景和希望得到的结果格式。","检查答案是否符合事实，再用于实际工作。"],cautions:["功能入口和服务规则可能随版本变化。","不要把 AI 回答当作医疗、法律或财务专业结论。","上传文件或语音前，留意隐私与数据使用说明。"],tip:"可以这样问：请先用通俗中文解释【主题】，再给我一个真实例子，最后列出三步实践方法。"},
@@ -337,7 +350,7 @@ function filter(){let term=q.value.trim().toLowerCase(),n=0;cards.forEach(c=>{le
 document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));filter()});
 document.getElementById('searchBtn').addEventListener('click',filter);q.addEventListener('input',filter);q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});document.getElementById('clearSearch').addEventListener('click',()=>{q.value='';category='全部';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat==='全部'));filter();q.focus()});document.getElementById('emptyReset').addEventListener('click',()=>{q.value='';category='全部';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat==='全部'));filter()});
 const modal=document.getElementById('modal');function fillList(id,arr){let el=document.getElementById(id);el.innerHTML='';arr.forEach(s=>{let li=document.createElement('li');li.textContent=s;el.appendChild(li)})}
-grid.addEventListener('click',e=>{if(e.target.closest('a,.drag-handle'))return;let b=e.target.closest('.card');if(!b)return;let d=details[b.dataset.id];if(!d)return;document.getElementById('dtitle').textContent=d.title;document.getElementById('dcat').textContent=d.cat;document.getElementById('dintro').textContent=d.intro;const fullpage=document.getElementById('dfullpage');fullpage.href='${base}tools/'+b.dataset.id+'/';const official=document.getElementById('dofficial');official.href=officialLinks[b.dataset.id]||'#';official.style.display=officialLinks[b.dataset.id]?'inline':'none';fillList('duses',d.uses);fillList('dsteps',d.steps);fillList('dcautions',d.cautions);document.getElementById('dtip').textContent='实用提示：'+d.tip;modal.classList.add('show')});
+grid.addEventListener('click',e=>{if(e.target.closest('a,.drag-handle'))return;let b=e.target.closest('.card');if(!b)return;let d=details[b.dataset.id];if(!d)return;document.getElementById('dtitle').textContent=d.title;document.getElementById('dcat').textContent=d.cat;document.getElementById('dintro').textContent=d.intro;const fullpage=document.getElementById('dfullpage');fullpage.href='/zhiyong-ai/tools/'+encodeURIComponent(b.dataset.id)+'/';const official=document.getElementById('dofficial');official.href=officialLinks[b.dataset.id]||'#';official.style.display=officialLinks[b.dataset.id]?'inline':'none';fillList('duses',d.uses);fillList('dsteps',d.steps);fillList('dcautions',d.cautions);document.getElementById('dtip').textContent='实用提示：'+d.tip;modal.classList.add('show')});
 grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card')){e.preventDefault();e.target.querySelector('.detail')?.click()}});
 function close(){modal.classList.remove('show')}document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
