@@ -115,6 +115,26 @@ footer{margin-top:12px}
 @media(hover:none){.card:hover{transform:none;box-shadow:0 5px 20px #172b5009}.filter:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
+
+/* 工具横向对比 */
+.compare-add{border:1px solid #dce4f4;background:#fff;color:#3656c8;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.compare-add[aria-pressed="true"]{background:#eaf0ff;border-color:#b9c9ff}
+.compare-dock{position:sticky;bottom:12px;z-index:20;margin:18px auto 0;padding:12px 14px;background:#101a33;color:#fff;border-radius:14px;box-shadow:0 12px 35px #09122640;display:none;align-items:center;justify-content:space-between;gap:12px}
+.compare-dock.show{display:flex}.compare-dock small{color:#cbd5e8}.compare-actions{display:flex;gap:8px;align-items:center}
+.compare-actions button{border:0;border-radius:8px;padding:8px 12px;font-weight:750;cursor:pointer}
+.compare-open{background:#7f9aff;color:#101a33}.compare-clear{background:#ffffff18;color:#fff}
+.compare-overlay{display:none;position:fixed;inset:0;z-index:50;background:#091226b8;padding:14px;align-items:center;justify-content:center}
+.compare-overlay.show{display:flex}.compare-panel{background:#fff;border-radius:18px;width:min(980px,100%);max-height:88vh;overflow:auto;padding:18px}
+.compare-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-18px;background:#fff;padding:2px 0 12px;z-index:1}
+.compare-head h2{margin:0;font-size:21px}.compare-close{border:0;border-radius:50%;width:36px;height:36px;background:#eff2f7;font-size:20px}
+.compare-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.compare-table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
+.compare-table th,.compare-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare-table th{background:#f5f7fc;color:#34415a;min-width:120px}.compare-table td{min-width:155px;color:#59667d}
+.compare-table a{color:#3154d8;text-decoration:underline;font-weight:700}
+.compare-note{font-size:12px;color:#7b879b;margin:12px 2px 0}
+@media(max-width:560px){.compare-dock{bottom:8px;padding:10px 11px}.compare-dock small{font-size:11px}.compare-actions button{padding:8px 9px;font-size:12px}.compare-panel{padding:14px}.compare-head{top:-14px}}
+
 </style>
 </head>
 <body>
@@ -191,6 +211,19 @@ footer{margin-top:12px}
 <div class="note">重要说明：目录中的产品名称和功能描述用于初始内容建设，不代表本站已完成最新版本实测、官方背书或推广合作。海外产品在中国大陆的访问、注册、付款和服务条款可能不同；正式发布前会逐项核实并标注来源与更新时间。</div></section>
 <section class="section" id="how"><div class="sectionhead"><div><h2>如何使用本站</h2><p>每个详情页按统一结构整理，帮助你快速判断是否适合。</p></div></div><div class="grid"><div class="card"><h3>先看用途</h3><p>了解工具主要解决什么问题、适合哪些任务，以及不适合做什么。</p></div><div class="card"><h3>再看步骤</h3><p>按照入门步骤准备输入材料，给出目标、背景、限制和输出格式。</p></div><div class="card"><h3>最后做核验</h3><p>检查输出中的事实、版权、隐私和重要决策，不直接照搬未经核实的结果。</p></div></div></section>
 <section class="section" id="about"><div class="sectionhead"><div><h2>关于智用 AI</h2></div></div><p class="intro">智用 AI 专注 AI 工具发现、使用说明、教程与体验测评。内容将区分官方信息、实际体验和商业推广，尽可能提供可追溯的资料来源，帮助用户理性选择工具。</p></section>
+
+<div class="compare-dock" id="compareDock" aria-live="polite">
+ <div><strong>工具对比</strong><br><small id="compareCount">已选 0 / 3 款</small></div>
+ <div class="compare-actions"><button class="compare-clear" id="compareClear" type="button">清空</button><button class="compare-open" id="compareOpen" type="button">开始对比</button></div>
+</div>
+<div class="compare-overlay" id="compareOverlay" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+ <section class="compare-panel">
+  <div class="compare-head"><h2 id="compareTitle">AI 工具横向对比</h2><button class="compare-close" id="compareClose" type="button" aria-label="关闭对比">×</button></div>
+  <div class="compare-table-wrap"><table class="compare-table" id="compareTable"></table></div>
+  <p class="compare-note">说明：价格、免费额度、地区支持及具体功能可能变化。未经过官方逐项核验的信息不会猜测，请以工具官方页面和站内详情页为准。</p>
+ </section>
+</div>
+
 </main>
 <footer><div class="wrap foot"><b>智用 AI</b><span>发现 AI · 学会 AI · 用好 AI　｜　© 2026</span><span><a href="https://tudonniurou-lgtm.github.io/zhiyong-ai/about/" style="color:#cbd5e8">关于本站</a> · <a href="https://tudonniurou-lgtm.github.io/zhiyong-ai/privacy/" style="color:#cbd5e8">隐私说明</a> · <a href="https://tudonniurou-lgtm.github.io/zhiyong-ai/disclaimer/" style="color:#cbd5e8">免责声明</a> · <a href="https://github.com/tudonniurou-lgtm/zhiyong-ai/issues" style="color:#cbd5e8" target="_blank" rel="noopener noreferrer">内容纠错</a></span></div></footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><span class="cat">工具详情与使用说明</span><button class="close" id="close">×</button></div><h2 id="dtitle"></h2><div class="sub" id="dcat"></div><p id="dintro"></p><p><a id="dfullpage" class="detail-page-link" href="#">阅读完整独立详情页 ↗</a></p><p class="official-entry"><a id="dofficial" href="#" target="_blank" rel="noopener noreferrer">访问官方产品入口 ↗</a><span>请以官方页面显示的地区、账号及服务规则为准。</span></p><h3>主要用途</h3><ul id="duses"></ul><h3>入门使用步骤</h3><ol id="dsteps"></ol><h3>使用注意事项</h3><ul id="dcautions"></ul><div class="tip" id="dtip"></div></div></div>
@@ -238,7 +271,7 @@ kling:"https://klingai.kuaishou.com/",
 feishu:"https://www.feishu.cn/",
 copilot:"https://github.com/features/copilot"
 };
-
+window.__zhiyongOfficialLinks=officialLinks;
 
 /* 目录布局、比例、排序与触控安全拖拽 */
 const grid=document.getElementById('grid');
@@ -354,5 +387,64 @@ grid.addEventListener('click',e=>{if(e.target.closest('a,.drag-handle'))return;l
 grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card')){e.preventDefault();e.target.querySelector('.detail')?.click()}});
 function close(){modal.classList.remove('show')}document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
+</script>
+<script>
+
+/* 智用 AI 工具横向对比：最多选择 3 款 */
+(()=>{
+ const grid=document.getElementById('grid');if(!grid)return;
+ const selected=new Set(),dock=document.getElementById('compareDock');
+ const count=document.getElementById('compareCount'),overlay=document.getElementById('compareOverlay');
+ const table=document.getElementById('compareTable'),max=3;
+ const official=window.__zhiyongOfficialLinks||{};
+ const detailUrl=id=>'/zhiyong-ai/tools/'+encodeURIComponent(id)+'/';
+ const cards=()=>[...grid.querySelectorAll('.card')];
+ cards().forEach(card=>{
+  const meta=card.querySelector('.meta');if(!meta)return;
+  const btn=document.createElement('button');btn.type='button';btn.className='compare-add';
+  btn.textContent='加入对比';btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',e=>{
+   e.preventDefault();e.stopPropagation();
+   const id=card.dataset.id;
+   if(selected.has(id)){selected.delete(id);btn.textContent='加入对比';btn.setAttribute('aria-pressed','false');}
+   else if(selected.size>=max){count.textContent='最多选择 3 款，请先移除一款';return;}
+   else{selected.add(id);btn.textContent='已加入 ✓';btn.setAttribute('aria-pressed','true');}
+   renderDock();
+  });
+  meta.insertBefore(btn,meta.querySelector('.detail-page-link')||null);
+ });
+ function renderDock(){
+  dock.classList.toggle('show',selected.size>0);
+  count.textContent='已选 '+selected.size+' / '+max+' 款';
+  cards().forEach(c=>{const b=c.querySelector('.compare-add');if(!b)return;const on=selected.has(c.dataset.id);b.textContent=on?'已加入 ✓':'加入对比';b.setAttribute('aria-pressed',String(on));});
+ }
+ function cell(value){const td=document.createElement('td');td.textContent=value;return td;}
+ function renderTable(){
+  table.replaceChildren();
+  const chosen=cards().filter(c=>selected.has(c.dataset.id));
+  const rows=[
+   ['工具名称',c=>c.querySelector('h3')?.textContent||'—'],
+   ['所属类别',c=>c.dataset.cat||'—'],
+   ['适用场景',c=>c.querySelector('.cat')?.textContent||'请查看详情页'],
+   ['功能简介',c=>c.querySelector('p')?.textContent||'请查看详情页'],
+   ['中文支持','以工具当前实际界面与官方说明为准'],
+   ['免费额度 / 价格','请查看官方套餐页面；不同地区、账号和版本可能不同'],
+   ['手机 / 电脑使用','请通过官方入口确认当前支持的客户端与网页功能'],
+   ['中国大陆可用性','需按当前官方支持地区、网络及账号条件核实'],
+  ];
+  const head=document.createElement('tr');const corner=document.createElement('th');corner.textContent='比较项目';head.appendChild(corner);
+  chosen.forEach(c=>{const th=document.createElement('th');th.textContent=c.querySelector('h3')?.textContent||'工具';head.appendChild(th)});table.appendChild(head);
+  rows.forEach(([label,get])=>{const tr=document.createElement('tr');const th=document.createElement('th');th.textContent=label;tr.appendChild(th);chosen.forEach(c=>tr.appendChild(cell(typeof get==='function'?get(c):get)));table.appendChild(tr)});
+  const links=document.createElement('tr'),label=document.createElement('th');label.textContent='官方入口 / 站内详情';links.appendChild(label);
+  chosen.forEach(c=>{const td=document.createElement('td'),officialLink=document.createElement('a'),detail=document.createElement('a');officialLink.href=(official[c.dataset.id]||'#');officialLink.textContent='官方入口';officialLink.target='_blank';officialLink.rel='noopener noreferrer';detail.href=detailUrl(c.dataset.id);detail.textContent='站内详情';detail.style.marginLeft='10px';td.append(officialLink,detail);links.appendChild(td)});table.appendChild(links);
+ }
+ document.getElementById('compareOpen').addEventListener('click',()=>{if(!selected.size)return;renderTable();overlay.classList.add('show');document.getElementById('compareClose').focus()});
+ const close=()=>overlay.classList.remove('show');
+ document.getElementById('compareClose').addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('show'))close()});
+ document.getElementById('compareClear').addEventListener('click',()=>{selected.clear();renderDock()});
+})();
+
 </script>
 </body></html>
