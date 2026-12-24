@@ -83,7 +83,8 @@ document.getElementById('filters').addEventListener('click',e=>{let b=e.target.c
 document.getElementById('searchBtn').addEventListener('click',filter);q.addEventListener('input',filter);q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});
 const modal=document.getElementById('modal');function fillList(id,arr){let el=document.getElementById(id);el.innerHTML='';arr.forEach(s=>{let li=document.createElement('li');li.textContent=s;el.appendChild(li)})}
 grid.addEventListener('click',e=>{let b=e.target.closest('.card');if(!b)return;let d=details[b.dataset.id];if(!d)return;document.getElementById('dtitle').textContent=d.title;document.getElementById('dcat').textContent=d.cat;document.getElementById('dintro').textContent=d.intro;const official=document.getElementById('dofficial');official.href=officialLinks[b.dataset.id]||'#';official.style.display=officialLinks[b.dataset.id]?'inline':'none';fillList('duses',d.uses);fillList('dsteps',d.steps);fillList('dcautions',d.cautions);document.getElementById('dtip').textContent='实用提示：'+d.tip;modal.classList.add('show')});
-grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card')){e.preventDefault();e.target.querySelector('.detail')?.click()}});\nfunction close(){modal.classList.remove('show')}document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card')){e.preventDefault();e.target.querySelector('.detail')?.click()}});
+function close(){modal.classList.remove('show')}document.getElementById('close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
 </body></html>
