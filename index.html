@@ -63,13 +63,66 @@ button{touch-action:manipulation}
 @media(orientation:landscape) and (max-height:600px) and (min-width:560px){.hero{padding:28px 0}.hero h1{font-size:34px;margin:8px 0}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{height:54px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}html{scroll-behavior:auto}}
 
+
+/* 视觉与可用性第二轮优化 */
+:root{--shadow-soft:0 8px 28px rgba(25,43,78,.07);--shadow-hover:0 16px 38px rgba(25,43,78,.13)}
+body{background:linear-gradient(180deg,#f7f9fd 0%,#f4f6fb 58%,#f8faff 100%)}
+header{box-shadow:0 4px 20px #08142b22}
+.brand{letter-spacing:-.5px}
+.navlinks a{padding:8px 0;position:relative}
+.navlinks a:focus-visible,.navlinks a:hover{outline:none;color:#8ce8e5}
+.hero{position:relative;overflow:hidden;padding:72px 0 62px}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff18;border-radius:50%;right:-140px;top:-190px;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{letter-spacing:-1.6px}
+.hero-stats{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}
+.hero-stat{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #ffffff24;background:#ffffff10;border-radius:99px;color:#e5efff;font-size:12px}
+.hero-stat strong{color:#fff;font-size:13px}
+.search{box-shadow:0 12px 34px #050d1f30;border:1px solid #ffffff20}
+.search button{min-width:84px;cursor:pointer}
+.search .clear-search{background:#eef2fa;color:#58667d;min-width:0;padding:10px 12px}
+.sectionhead{gap:12px}
+.sectionhead h2{letter-spacing:-.5px}
+.sectionhead .directory-count{font-size:12px;color:#64718a;background:#edf2fb;padding:7px 11px;border-radius:99px;white-space:nowrap}
+.catbar{gap:9px;margin:18px 0 22px}
+.filter{transition:background .15s,border-color .15s,color .15s,transform .15s;cursor:pointer}
+.filter:hover{border-color:#b8c8ff;color:#2e50c8;transform:translateY(-1px)}
+.filter:focus-visible,.view-btn:focus-visible,.directory-tools select:focus-visible,.detail:focus-visible,.search button:focus-visible,.search input:focus-visible{outline:3px solid #9bb0ff;outline-offset:2px}
+.directory-tools{box-shadow:var(--shadow-soft);position:relative}
+.tool-group{min-height:34px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border-radius:17px;padding:18px;box-shadow:0 5px 20px #172b5009;min-height:228px}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:#d5def4}
+.logo{border-radius:13px;width:44px;height:44px;flex-basis:44px;box-shadow:inset 0 0 0 1px #ffffffa6}
+.card h3{letter-spacing:-.2px}
+.card p{line-height:1.7}
+.meta{margin-top:auto}
+.detail{cursor:pointer;transition:background .15s,color .15s}
+.detail:hover{background:#dfe8ff;color:#203fb2}
+.detail-page-link:hover{text-decoration-thickness:2px}
+.status{white-space:nowrap}
+.empty{border:1px dashed #ccd5e5;background:#fff;padding:28px}
+.empty button{border:0;background:#edf2ff;color:#294ac7;border-radius:8px;padding:7px 11px;margin-left:8px}
+.note{line-height:1.8}
+#how .card{min-height:150px;box-shadow:var(--shadow-soft)}
+#how .card h3{font-size:16px}
+footer{margin-top:12px}
+.drag-handle{box-shadow:0 2px 8px #172b5012}
+.drag-handle:focus-visible{outline:3px solid #9bb0ff;outline-offset:2px}
+.drag-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:54px 0 48px}.directory-count{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:46px 0 42px}.hero h1{letter-spacing:-1px}.hero-stats{gap:7px}.hero-stat{font-size:11px}.search{gap:5px}.search input{padding:9px 7px}.search button{padding:10px 12px}.directory-tools{gap:9px}.tool-group{gap:6px}.tool-group:last-child{justify-content:space-between}.card{padding:16px;min-height:205px}.sectionhead h2{font-size:21px}}
+@media(hover:none){.card:hover{transform:none;box-shadow:0 5px 20px #172b5009}.filter:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#">智用 <span>AI</span></a><nav class="navlinks"><a href="#directory">工具分类</a><a href="#how">使用指南</a><a href="#about">关于我们</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">DISCOVER · LEARN · APPLY</div><h1>找到合适的 AI 工具，<br>从看懂到会用。</h1><p>每个工具条目都提供功能说明、适用场景、入门步骤和使用注意事项。支持安卓手机、苹果手机与电脑浏览器访问；按类别浏览，点击卡片即可查看详情。</p><div class="search"><input id="q" type="search" placeholder="搜索工具、功能或场景"><button id="searchBtn">搜索</button></div></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">DISCOVER · LEARN · APPLY</div><h1>找到合适的 AI 工具，<br>从看懂到会用。</h1><p>每个工具条目都提供功能说明、适用场景、入门步骤和使用注意事项。支持安卓手机、苹果手机与电脑浏览器访问；按类别浏览，点击卡片即可查看详情。</p><div class="hero-stats"><span class="hero-stat"><strong id="toolTotal">48</strong> 款工具持续整理</span><span class="hero-stat">安卓 · iPhone · 电脑</span><span class="hero-stat">教程与官方入口</span></div><div class="search"><input id="q" type="search" placeholder="搜索工具、功能或使用场景" aria-label="搜索 AI 工具"><button id="searchBtn" type="button">搜索</button><button class="clear-search" id="clearSearch" type="button" aria-label="清空搜索">清空</button></div></div></section>
 <main class="wrap">
-<section id="directory"><div class="sectionhead"><div><h2>AI 工具分类目录</h2><p>选择类别筛选，也可以搜索工具名称或用途。</p></div></div>
+<section id="directory"><div class="sectionhead"><div><h2>AI 工具分类目录</h2><p>按使用场景查找工具，查看入门方法与注意事项。</p></div><span class="directory-count" id="resultCount" aria-live="polite">正在整理目录…</span></div>
 <div class="catbar" id="filters"><button class="filter active" data-cat="全部">全部</button><button class="filter" data-cat="AI 对话">AI 对话</button><button class="filter" data-cat="AI 写作">AI 写作</button><button class="filter" data-cat="AI 绘画">AI 绘画</button><button class="filter" data-cat="AI 视频">AI 视频</button><button class="filter" data-cat="办公效率">办公效率</button><button class="filter" data-cat="编程开发">编程开发</button><button class="filter" data-cat="AI 搜索">AI 搜索</button><button class="filter" data-cat="AI 音乐">AI 音乐</button><button class="filter" data-cat="AI 音频">AI 音频</button><button class="filter" data-cat="AI 办公">AI 办公</button></div>
 
 <div class="directory-tools" aria-label="工具目录显示设置">
@@ -81,7 +134,7 @@ button{touch-action:manipulation}
  </div>
  <div class="tool-group">
   <label class="tool-label" for="sortTools">排序</label>
-  <select id="sortTools" aria-label="工具排序"><option value="default">推荐顺序</option><option value="category">按类别</option><option value="name">按名称</option></select>
+  <select id="sortTools" aria-label="工具排序"><option value="default">推荐顺序</option><option value="category">按类别</option><option value="name">按名称</option><option value="manual">手动排序</option></select>
   <label class="tool-label" for="cardRatio">比例</label>
   <select id="cardRatio" aria-label="卡片比例"><option value="auto">自适应</option><option value="1 / 1">1:1 方形</option><option value="4 / 3">4:3 标准</option><option value="16 / 9">16:9 宽屏</option></select>
  </div>
@@ -135,7 +188,7 @@ button{touch-action:manipulation}
 <article class="card" data-id="tongyi-lingma" tabindex="0" aria-label="查看通义灵码工具使用说明" data-cat="编程开发" data-key="通义灵码 编程开发 阿里云 AI 编程助手，面向代码补全与开发辅助。"><div class="top"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=tongyi.aliyun.com&sz=128" alt="通义灵码品牌图标" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='AI'"></div><div><h3>通义灵码</h3><div class="cat">编程开发</div></div></div><p>阿里云 AI 编程助手，面向代码补全与开发辅助。</p><div class="meta"><span class="status">入门指南</span><button class="detail" data-id="tongyi-lingma">快速查看</button><a class="detail-page-link" href="https://tudonniurou-lgtm.github.io/zhiyong-ai/tools/tongyi-lingma/">独立详情页 ↗</a></div></article>
 <article class="card" data-id="codegeex" tabindex="0" aria-label="查看CodeGeeX工具使用说明" data-cat="编程开发" data-key="codegeex 编程开发 AI 编程助手，支持代码生成、补全和解释等任务。"><div class="top"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=codegeex.cn&sz=128" alt="CodeGeeX品牌图标" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='AI'"></div><div><h3>CodeGeeX</h3><div class="cat">编程开发</div></div></div><p>AI 编程助手，支持代码生成、补全和解释等任务。</p><div class="meta"><span class="status">入门指南</span><button class="detail" data-id="codegeex">快速查看</button><a class="detail-page-link" href="https://tudonniurou-lgtm.github.io/zhiyong-ai/tools/codegeex/">独立详情页 ↗</a></div></article>
 <article class="card" data-id="coze" tabindex="0" aria-label="查看扣子 Coze工具使用说明" data-cat="办公效率" data-key="扣子 coze 办公效率 智能体与工作流搭建平台，可用于构建 AI 应用。"><div class="top"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=coze.cn&sz=128" alt="扣子 Coze品牌图标" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='AI'"></div><div><h3>扣子 Coze</h3><div class="cat">办公效率</div></div></div><p>智能体与工作流搭建平台，可用于构建 AI 应用。</p><div class="meta"><span class="status">入门指南</span><button class="detail" data-id="coze">快速查看</button><a class="detail-page-link" href="https://tudonniurou-lgtm.github.io/zhiyong-ai/tools/coze/">独立详情页 ↗</a></div></article>
-<article class="card" data-id="sora" tabindex="0" aria-label="查看Sora工具使用说明" data-cat="AI 视频" data-key="sora AI 视频 OpenAI 的视频创作产品入口。"><div class="top"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=sora.com&sz=128" alt="Sora品牌图标" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='AI'"></div><div><h3>Sora</h3><div class="cat">AI 视频</div></div></div><p>OpenAI 的视频创作产品入口。</p><div class="meta"><span class="status">入门指南</span><button class="detail" data-id="sora">快速查看</button><a class="detail-page-link" href="https://tudonniurou-lgtm.github.io/zhiyong-ai/tools/sora/">独立详情页 ↗</a></div></article></div><div class="empty" id="empty">没有找到相关条目，请更换关键词或类别。</div>
+<article class="card" data-id="sora" tabindex="0" aria-label="查看Sora工具使用说明" data-cat="AI 视频" data-key="sora AI 视频 OpenAI 的视频创作产品入口。"><div class="top"><div class="logo"><img src="https://www.google.com/s2/favicons?domain=sora.com&sz=128" alt="Sora品牌图标" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='AI'"></div><div><h3>Sora</h3><div class="cat">AI 视频</div></div></div><p>OpenAI 的视频创作产品入口。</p><div class="meta"><span class="status">入门指南</span><button class="detail" data-id="sora">快速查看</button><a class="detail-page-link" href="https://tudonniurou-lgtm.github.io/zhiyong-ai/tools/sora/">独立详情页 ↗</a></div></article></div><div class="empty" id="empty">没有找到相关条目，请更换关键词或类别。 <button type="button" id="emptyReset">清除筛选</button></div>
 <div class="note">重要说明：目录中的产品名称和功能描述用于初始内容建设，不代表本站已完成最新版本实测、官方背书或推广合作。海外产品在中国大陆的访问、注册、付款和服务条款可能不同；正式发布前会逐项核实并标注来源与更新时间。</div></section>
 <section class="section" id="how"><div class="sectionhead"><div><h2>如何使用本站</h2><p>每个详情页按统一结构整理，帮助你快速判断是否适合。</p></div></div><div class="grid"><div class="card"><h3>先看用途</h3><p>了解工具主要解决什么问题、适合哪些任务，以及不适合做什么。</p></div><div class="card"><h3>再看步骤</h3><p>按照入门步骤准备输入材料，给出目标、背景、限制和输出格式。</p></div><div class="card"><h3>最后做核验</h3><p>检查输出中的事实、版权、隐私和重要决策，不直接照搬未经核实的结果。</p></div></div></section>
 <section class="section" id="about"><div class="sectionhead"><div><h2>关于智用 AI</h2></div></div><p class="intro">智用 AI 专注 AI 工具发现、使用说明、教程与体验测评。内容将区分官方信息、实际体验和商业推广，尽可能提供可追溯的资料来源，帮助用户理性选择工具。</p></section>
@@ -173,52 +226,72 @@ feishu:"https://www.feishu.cn/",
 copilot:"https://github.com/features/copilot"
 };
 
-/* 目录布局、比例、排序与仅限拖拽柄的触控排序 */
+
+/* 目录布局、比例、排序与触控安全拖拽 */
 const grid=document.getElementById('grid');
 const originalCards=[...grid.querySelectorAll('.card')];
 const sortSelect=document.getElementById('sortTools');
 const ratioSelect=document.getElementById('cardRatio');
 const viewButtons=[...document.querySelectorAll('[data-view]')];
-let manualOrder=false;
+const preferenceKey='zhiyong-ai-directory-v2';
+let manualOrder=false,dragState=null;
+const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(preferenceKey)||'{}')}catch(_){return {}}};
+const savePrefs=()=>{try{localStorage.setItem(preferenceKey,JSON.stringify({
+ view:viewButtons.find(b=>b.classList.contains('active'))?.dataset.view||'auto',
+ ratio:ratioSelect.value,sort:sortSelect.value,
+ order:[...grid.querySelectorAll('.card')].map(c=>c.dataset.id)
+}))}catch(_){}};
 function sortCards(mode){
  const current=[...grid.querySelectorAll('.card')];
- if(mode==='default'){originalCards.forEach(c=>grid.appendChild(c));manualOrder=false;return}
- const sorted=[...current].sort((a,b)=>{
-  if(mode==='category'){const x=(a.dataset.cat||'').localeCompare(b.dataset.cat||'','zh-CN');return x||a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'zh-CN')}
-  return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'zh-CN');
- });
- sorted.forEach(c=>grid.appendChild(c));manualOrder=false;
+ if(mode==='default'){originalCards.forEach(c=>grid.appendChild(c));manualOrder=false}
+ else if(mode==='manual'){manualOrder=true}
+ else {
+  const sorted=[...current].sort((a,b)=>{
+   if(mode==='category'){const x=(a.dataset.cat||'').localeCompare(b.dataset.cat||'','zh-CN');return x||a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'zh-CN')}
+   return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'zh-CN');
+  });
+  sorted.forEach(c=>grid.appendChild(c));manualOrder=false;
+ }
+ savePrefs();
 }
 sortSelect.addEventListener('change',()=>sortCards(sortSelect.value));
 ratioSelect.addEventListener('change',()=>{
  const v=ratioSelect.value;
  grid.classList.toggle('has-ratio',v!=='auto');
  grid.style.setProperty('--card-ratio',v==='auto'?'auto':v);
+ savePrefs();
 });
-function setView(v){
+function setView(v,save=true){
  grid.classList.toggle('view-horizontal',v==='horizontal');
- if(v==='auto')grid.classList.remove('view-horizontal');
- if(v==='vertical')grid.classList.remove('view-horizontal');
  viewButtons.forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+ if(save)savePrefs();
 }
 viewButtons.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 document.getElementById('resetOrder').addEventListener('click',()=>{
- sortSelect.value='default';sortCards('default');setView('auto');ratioSelect.value='auto';grid.classList.remove('has-ratio');grid.style.setProperty('--card-ratio','auto');
+ sortSelect.value='default';sortCards('default');setView('auto',false);ratioSelect.value='auto';grid.classList.remove('has-ratio');grid.style.setProperty('--card-ratio','auto');savePrefs();
 });
+const live=document.createElement('span');live.className='drag-live';live.setAttribute('aria-live','polite');live.id='dragLive';grid.after(live);
 originalCards.forEach(card=>{
  const handle=document.createElement('button');
  handle.type='button';handle.className='drag-handle';handle.textContent='⠿';
- handle.setAttribute('aria-label','按住拖动调整'+(card.querySelector('h3')?.textContent||'工具')+'顺序');
- handle.title='按住拖动排序';
+ handle.setAttribute('aria-label','拖动或使用方向键调整 '+(card.querySelector('h3')?.textContent||'工具')+' 顺序');
+ handle.title='按住拖动排序，也可使用上下方向键排序';
+ handle.addEventListener('keydown',e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();const sibling=e.key==='ArrowUp'?card.previousElementSibling:card.nextElementSibling;
+  if(!sibling)return;
+  grid.insertBefore(card,e.key==='ArrowUp'?sibling: sibling.nextElementSibling);
+  sortSelect.value='manual';manualOrder=true;savePrefs();
+  live.textContent=(card.querySelector('h3')?.textContent||'工具')+' 已调整顺序';
+ });
  card.appendChild(handle);
 });
-let dragState=null;
 function finishDrag(){
  if(!dragState)return;
  dragState.card.classList.remove('dragging');
  grid.querySelectorAll('.drag-over').forEach(x=>x.classList.remove('drag-over'));
  try{dragState.handle.releasePointerCapture(dragState.pointerId)}catch(_){}
- dragState=null;manualOrder=true;
+ dragState=null;manualOrder=true;sortSelect.value='manual';savePrefs();
 }
 grid.addEventListener('pointerdown',e=>{
  const handle=e.target.closest('.drag-handle');if(!handle||e.button!==0)return;
@@ -231,7 +304,7 @@ grid.addEventListener('pointerdown',e=>{
 grid.addEventListener('pointermove',e=>{
  if(!dragState||e.pointerId!==dragState.pointerId)return;
  if(!dragState.started){
-  if(Math.hypot(e.clientX-dragState.x,e.clientY-dragState.y)>12){clearTimeout(dragState.timer);finishDrag()}
+  if(Math.hypot(e.clientX-dragState.x,e.clientY-dragState.y)>12){clearTimeout(dragState.timer);try{dragState.handle.releasePointerCapture(e.pointerId)}catch(_){}dragState=null}
   return;
  }
  e.preventDefault();
@@ -250,11 +323,19 @@ grid.addEventListener('pointerup',e=>{
 });
 grid.addEventListener('pointercancel',()=>{if(dragState){clearTimeout(dragState.timer);finishDrag()}});
 grid.addEventListener('lostpointercapture',()=>{if(dragState&&!dragState.started){clearTimeout(dragState.timer);dragState=null}});
+const prefs=readPrefs();
+if(Array.isArray(prefs.order)){
+ const map=new Map(originalCards.map(c=>[c.dataset.id,c]));
+ prefs.order.forEach(id=>{const c=map.get(id);if(c){grid.appendChild(c);map.delete(id)}});
+}
+if(['auto','horizontal','vertical'].includes(prefs.view))setView(prefs.view,false);
+if(['auto','1 / 1','4 / 3','16 / 9'].includes(prefs.ratio)){ratioSelect.value=prefs.ratio;grid.classList.toggle('has-ratio',prefs.ratio!=='auto');grid.style.setProperty('--card-ratio',prefs.ratio==='auto'?'auto':prefs.ratio)}
+if(['default','category','name','manual'].includes(prefs.sort)){sortSelect.value=prefs.sort;if(prefs.sort==='category'||prefs.sort==='name')sortCards(prefs.sort);else manualOrder=prefs.sort==='manual'}
 
 const cards=[...grid.querySelectorAll('.card')],q=document.getElementById('q'),empty=document.getElementById('empty');let category='全部';
-function filter(){let term=q.value.trim().toLowerCase(),n=0;cards.forEach(c=>{let ok=(category==='全部'||c.dataset.cat===category)&&(!term||(c.dataset.key+' '+c.innerText).toLowerCase().includes(term));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block'}
+function filter(){let term=q.value.trim().toLowerCase(),n=0;cards.forEach(c=>{let ok=(category==='全部'||c.dataset.cat===category)&&(!term||(c.dataset.key+' '+c.innerText).toLowerCase().includes(term));c.style.display=ok?'':'none';if(ok)n++});empty.style.display=n?'none':'block';document.getElementById('resultCount').textContent='显示 '+n+' / '+cards.length+' 款工具';document.getElementById('toolTotal').textContent=cards.length}
 document.getElementById('filters').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));filter()});
-document.getElementById('searchBtn').addEventListener('click',filter);q.addEventListener('input',filter);q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});
+document.getElementById('searchBtn').addEventListener('click',filter);q.addEventListener('input',filter);q.addEventListener('keydown',e=>{if(e.key==='Enter')filter()});document.getElementById('clearSearch').addEventListener('click',()=>{q.value='';category='全部';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat==='全部'));filter();q.focus()});document.getElementById('emptyReset').addEventListener('click',()=>{q.value='';category='全部';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat==='全部'));filter()});
 const modal=document.getElementById('modal');function fillList(id,arr){let el=document.getElementById(id);el.innerHTML='';arr.forEach(s=>{let li=document.createElement('li');li.textContent=s;el.appendChild(li)})}
 grid.addEventListener('click',e=>{if(e.target.closest('a,.drag-handle'))return;let b=e.target.closest('.card');if(!b)return;let d=details[b.dataset.id];if(!d)return;document.getElementById('dtitle').textContent=d.title;document.getElementById('dcat').textContent=d.cat;document.getElementById('dintro').textContent=d.intro;const fullpage=document.getElementById('dfullpage');fullpage.href='${base}tools/'+b.dataset.id+'/';const official=document.getElementById('dofficial');official.href=officialLinks[b.dataset.id]||'#';official.style.display=officialLinks[b.dataset.id]?'inline':'none';fillList('duses',d.uses);fillList('dsteps',d.steps);fillList('dcautions',d.cautions);document.getElementById('dtip').textContent='实用提示：'+d.tip;modal.classList.add('show')});
 grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card')){e.preventDefault();e.target.querySelector('.detail')?.click()}});
