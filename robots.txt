@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tudonniurou-lgtm.github.io/zhiyong-ai/sitemap.xml
